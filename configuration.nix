@@ -44,6 +44,7 @@
       "claude-code"
       "google-chrome"
       "xcodes-app"
+      "alfred"
     ];
   };
 }
