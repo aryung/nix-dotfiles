@@ -2,6 +2,12 @@
 
 let
   dotfiles = "${config.home.homeDirectory}/.dotfiles";
+  nvmSource = pkgs.fetchFromGitHub {
+    owner = "nvm-sh";
+    repo = "nvm";
+    rev = "v0.41.0";
+    hash = "sha256-0yZneYYb5VXTr2Cm9zFK2H2/zjYs9t0CdLeltDY26gI=";
+  };
 in
 
 {
@@ -16,11 +22,14 @@ in
     jq        # json on the command line
     lazygit
     neovim
+    nodejs_24
     # the font everything renders in
     nerd-fonts.hack
   ];
   fonts.fontconfig.enable = true;
   home.sessionVariables.EDITOR = "nvim";
+  xdg.dataFile."nvm/nvm.sh".source = "${nvmSource}/nvm.sh";
+  xdg.dataFile."nvm/nvm-exec".source = "${nvmSource}/nvm-exec";
 
   programs.zsh = {
     enable = true;
@@ -28,6 +37,8 @@ in
     syntaxHighlighting.enable = true;  # commands turn green when valid
     initContent = ''
       bindkey '^f' autosuggest-accept
+      export NVM_DIR="${config.xdg.dataHome}/nvm"
+      source "$NVM_DIR/nvm.sh" --no-use
     '';
     shellAliases = {
       ".." = "cd ..";

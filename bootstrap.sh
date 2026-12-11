@@ -60,4 +60,7 @@ sudo -i "$NIX_BIN" run github:nix-darwin/nix-darwin/nix-darwin-26.05#darwin-rebu
 # If this still fails with "nix: command not found", open a new terminal
 # (Determinate adds nix to new shells' PATH) and re-run ./bootstrap.sh.
 
+echo "==> Install Xcode if needed"
+bash "$DIR/install-xcode.sh"
+
 echo "==> Done. Use ./rebuild.sh for future changes."

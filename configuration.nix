@@ -1,4 +1,4 @@
-{ user, ... }:
+{ pkgs, user, ... }:
 
 {
   # Determinate already manages the Nix daemon, so nix-darwin shouldn't.
@@ -12,6 +12,7 @@
     home = "/Users/${user}";
   };
   system.stateVersion = 6;
+  environment.systemPackages = [ pkgs.mas ];
   system.defaults = {
     NSGlobalDomain = {
       AppleInterfaceStyle = "Dark";
@@ -41,6 +42,8 @@
       "wezterm"
       "codex"
       "claude-code"
+      "google-chrome"
+      "xcodes-app"
     ];
   };
 }
