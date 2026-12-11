@@ -39,6 +39,7 @@
     ];
     casks = [
       "wezterm"
+      "codex"
       "claude-code"
     ];
   };

@@ -43,8 +43,8 @@ Running the switch builds:
 On a brand new Mac, from a bare clone of this repo:
 
 ```sh
-git clone https://github.com/kunchenguid/dotfiles.git
-cd dotfiles
+git clone https://github.com/aryung/nix-dotfiles.git
+cd nix-dotfiles
 ```
 
 Before you run it: review "Make it yours" below.
