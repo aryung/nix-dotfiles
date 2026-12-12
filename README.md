@@ -99,6 +99,8 @@ Home Manager also installs nvm. In a project with an `.nvmrc`, run `nvm install`
 
 After a successful system switch, the setup scripts check for `/Applications/Xcode.app`. If Xcode is missing, they use `mas` to download it from the App Store when run from a local Terminal session. Sign in to the App Store first and respond to any authentication prompt. If this step is skipped or fails, the system switch still completes. Run `./rebuild.sh` again from a local Terminal to retry. The App Store chooses the version available for your Mac and handles updates. Open Xcode once after installing it to complete Apple's first-launch setup and choose any SDKs or simulators you need.
 
+Run `xcode-select -p` to check which developer tools are active. When the path points inside `Xcode.app`, its command-line tools update with Xcode. If you also use the standalone Command Line Tools package, run `softwareupdate --list` and install its listed label with `sudo softwareupdate --install "<label>"`.
+
 ## Make it yours
 
 This repo is mine.
