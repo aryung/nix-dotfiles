@@ -45,6 +45,7 @@
       "google-chrome"
       "xcodes-app"
       "alfred"
+      "antigravity-cli"
     ];
   };
 }
