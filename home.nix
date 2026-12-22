@@ -1,7 +1,26 @@
-{ config, pkgs, user, ... }:
+{ config, lib, pkgs, user, treehouse, no-mistakes, ... }:
 
 let
   dotfiles = "${config.home.homeDirectory}/.dotfiles";
+  system = pkgs.stdenv.hostPlatform.system;
+  axiTools = pkgs.buildNpmPackage {
+    pname = "dotfiles-axi-tools";
+    version = "1.0.0";
+    src = ./packages/axi;
+    nodejs = pkgs.nodejs_24;
+    npmDepsHash = "sha256-17NmMcWlD32bc+vOthG3JqzAGMyDkQ4eGsI25W+S4dc=";
+    npmFlags = [ "--ignore-scripts" ];
+    dontNpmBuild = true;
+    postInstall = ''
+      modules="$out/lib/node_modules/dotfiles-axi-tools/node_modules"
+      mkdir -p "$out/bin"
+      for cli in gh-axi quota-axi; do
+        entry="$modules/$cli/dist/bin/$cli.js"
+        patchShebangs "$entry"
+        ln -s "$entry" "$out/bin/$cli"
+      done
+    '';
+  };
   nvmSource = pkgs.fetchFromGitHub {
     owner = "nvm-sh";
     repo = "nvm";
@@ -14,7 +33,7 @@ in
   home.username = user;
   home.homeDirectory = "/Users/${user}";
   home.stateVersion = "24.11";
-  home.packages = with pkgs; [
+  home.packages = (with pkgs; [
     # cli i use constantly
     ripgrep   # fast search
     fd        # fast find
@@ -23,9 +42,13 @@ in
     lazygit
     neovim
     nodejs_24
+    axiTools
     # the font everything renders in
     nerd-fonts.hack
-  ];
+  ])
+    # Both upstream flakes currently publish only Apple Silicon packages on macOS.
+    ++ lib.optional (builtins.hasAttr system treehouse.packages) treehouse.packages.${system}.default
+    ++ lib.optional (builtins.hasAttr system no-mistakes.packages) no-mistakes.packages.${system}.default;
   fonts.fontconfig.enable = true;
   home.sessionVariables.EDITOR = "nvim";
   xdg.dataFile."nvm/nvm.sh".source = "${nvmSource}/nvm.sh";

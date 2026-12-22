@@ -1,0 +1,9 @@
+{
+  "name": "dotfiles-axi-tools",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "gh-axi": "0.1.53",
+    "quota-axi": "0.1.74"
+  }
+}

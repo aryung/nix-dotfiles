@@ -101,6 +101,12 @@ After a successful system switch, the setup scripts check for `/Applications/Xco
 
 Run `xcode-select -p` to check which developer tools are active. When the path points inside `Xcode.app`, its command-line tools update with Xcode. If you also use the standalone Command Line Tools package, run `softwareupdate --list` and install its listed label with `sudo softwareupdate --install "<label>"`.
 
+### Coding agent tools
+
+The switch installs Claude Code, Codex CLI, GitHub CLI, `gh-axi`, and `quota-axi`. On Apple Silicon it also installs `treehouse` and `no-mistakes` from their upstream Nix flakes. On Intel Macs, see the upstream instructions for [Treehouse](https://github.com/kunchenguid/treehouse#install) and [no-mistakes](https://kunchenguid.github.io/no-mistakes/start-here/installation/).
+
+Sign in to Claude Code or Codex when you first use it. To use `no-mistakes` on Apple Silicon, start its user daemon with `no-mistakes daemon restart` after installing or updating it, then run `no-mistakes doctor` to check the configured agent. Run `gh auth login` for GitHub access. Launch Firstmate yourself from its checkout when you are ready to use it.
+
 ## Make it yours
 
 This repo is mine.
