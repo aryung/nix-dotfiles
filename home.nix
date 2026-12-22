@@ -42,6 +42,7 @@ in
     lazygit
     neovim
     nodejs_24
+    firebase-tools
     axiTools
     # the font everything renders in
     nerd-fonts.hack
