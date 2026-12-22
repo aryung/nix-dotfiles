@@ -38,7 +38,6 @@ Running the switch builds:
 - Intel Mac: change one line.
   In `configuration.nix`, set `nixpkgs.hostPlatform = "x86_64-darwin";` (the comment right there tells you the same thing).
 - On a fresh Mac, run `xcode-select --install` if `git` prompts for the Command Line Tools. Wait for installation before cloning.
-- Sign in to the Mac App Store and run setup from a local Terminal if you want it to install Xcode.
 
 ## Fresh-machine setup
 
@@ -65,7 +64,6 @@ Change the host label or CPU architecture if needed, and read the Homebrew clean
 3. Checks the `user` configured in `flake.nix` against your actual macOS username, and offers to fix it for you if they differ.
 4. Runs the first `darwin-rebuild switch`.
    It fetches the `darwin-rebuild` tool from the nix-darwin 26.05 release branch, then applies this repo's locked flake config.
-5. Installs Xcode from the App Store if needed and running from the local desktop.
 
 After that, `darwin-rebuild` exists and you're on the normal workflow below.
 
@@ -97,9 +95,9 @@ The switch installs Node.js 24 and npm through Home Manager. The exact Node patc
 
 Home Manager also installs nvm. In a project with an `.nvmrc`, run `nvm install` from the project directory to install and select its Node version, or `nvm use` if it is already installed. `nvm use system` restores the Nix-managed Node in that shell. nvm downloads project versions into `~/.local/share/nvm` by default. Commit each `.nvmrc` in its project to restore those versions on another Mac.
 
-After a successful system switch, the setup scripts check for `/Applications/Xcode.app`. If Xcode is missing, they use `mas` to download it from the App Store when run from a local Terminal session. Sign in to the App Store first and respond to any authentication prompt. If this step is skipped or fails, the system switch still completes. Run `./rebuild.sh` again from a local Terminal to retry. The App Store chooses the version available for your Mac and handles updates. Open Xcode once after installing it to complete Apple's first-launch setup and choose any SDKs or simulators you need.
+Xcode versions are managed with `Xcodes.app` (installed via the `xcodes-app` Homebrew cask) rather than the Mac App Store. Open `Xcodes.app`, sign in with your Apple ID, install the Xcode version you want, and mark it active so `xcode-select` points to it. Open Xcode once after installing it to complete Apple's first-launch setup and choose any SDKs or simulators you need.
 
-Run `xcode-select -p` to check which developer tools are active. When the path points inside `Xcode.app`, its command-line tools update with Xcode. If you also use the standalone Command Line Tools package, run `softwareupdate --list` and install its listed label with `sudo softwareupdate --install "<label>"`.
+Run `xcode-select -p` to check which developer tools are active. When the path points inside an `Xcode` app bundle, its command-line tools match that Xcode version. If you also use the standalone Command Line Tools package, run `softwareupdate --list` and install its listed label with `sudo softwareupdate --install "<label>"`.
 
 ### Coding agent tools
 
