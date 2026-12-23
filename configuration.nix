@@ -37,6 +37,7 @@
     brews = [
       "gh"
       "herdr"
+      "openssl@4"
     ];
     casks = [
       "wezterm"
