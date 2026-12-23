@@ -25,7 +25,7 @@ Running the switch builds:
 
 - System settings (dark mode, key repeat, dock, Finder, trackpad)
 - Homebrew apps (casks and CLI tools)
-- Nix user packages (ripgrep, fd, fzf, jq, lazygit, Neovim, Firebase CLI, Hack Nerd Font)
+- Nix user packages (ripgrep, fd, fzf, jq, lazygit, Neovim, Python 3, uv, Firebase CLI, Hack Nerd Font)
 - Shell (zsh, aliases, starship prompt)
 - Editor (Neovim config with the rose-pine moon theme)
 - Terminal (WezTerm config with the rose-pine moon theme and dimmed unfocused windows)
@@ -89,11 +89,13 @@ Edit the config files in place, then apply:
 That's it.
 No separate build-and-copy step.
 
-### Node.js and Xcode
+### Node.js, Python, and Xcode
 
 The switch installs Node.js 24 and npm through Home Manager. The exact Node patch version comes from `flake.lock`. Open a new zsh session after switching.
 
 Home Manager also installs nvm. In a project with an `.nvmrc`, run `nvm install` from the project directory to install and select its Node version, or `nvm use` if it is already installed. `nvm use system` restores the Nix-managed Node in that shell. nvm downloads project versions into `~/.local/share/nvm` by default. Commit each `.nvmrc` in its project to restore those versions on another Mac.
+
+Home Manager installs Python 3 and `uv`, and adds `~/.local/bin` to `PATH`. The default `python3` comes from `flake.lock` instead of Apple's built-in Python 3.9. For project-specific versions, virtual environments, and Python CLI tools, use `uv` (for example `uv python install 3.12`, `uv python pin 3.12` to write `.python-version`, `uv run`, and `uv tool install`).
 
 Xcode versions are managed with `Xcodes.app` (installed via the `xcodes-app` Homebrew cask) rather than the Mac App Store. Open `Xcodes.app`, sign in with your Apple ID, install the Xcode version you want, and mark it active so `xcode-select` points to it. Open Xcode once after installing it to complete Apple's first-launch setup and choose any SDKs or simulators you need.
 

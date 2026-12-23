@@ -42,6 +42,8 @@ in
     lazygit
     neovim
     nodejs_24
+    python3
+    uv
     firebase-tools
     axiTools
     # the font everything renders in
@@ -52,6 +54,7 @@ in
     ++ lib.optional (builtins.hasAttr system no-mistakes.packages) no-mistakes.packages.${system}.default;
   fonts.fontconfig.enable = true;
   home.sessionVariables.EDITOR = "nvim";
+  home.sessionPath = [ "$HOME/.local/bin" ];
   xdg.dataFile."nvm/nvm.sh".source = "${nvmSource}/nvm.sh";
   xdg.dataFile."nvm/nvm-exec".source = "${nvmSource}/nvm-exec";
 
