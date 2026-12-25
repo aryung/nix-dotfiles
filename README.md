@@ -103,9 +103,9 @@ Run `xcode-select -p` to check which developer tools are active. When the path p
 
 ### Coding agent tools
 
-The switch installs Claude Code, Codex CLI, GitHub CLI, `gh-axi`, and `quota-axi`. On Apple Silicon it also installs `treehouse` and `no-mistakes` from their upstream Nix flakes. On Intel Macs, see the upstream instructions for [Treehouse](https://github.com/kunchenguid/treehouse#install) and [no-mistakes](https://kunchenguid.github.io/no-mistakes/start-here/installation/).
+The switch installs Claude Code, Codex CLI, and GitHub CLI (`gh`).
 
-Sign in to Claude Code or Codex when you first use it. To use `no-mistakes` on Apple Silicon, start its user daemon with `no-mistakes daemon restart` after installing or updating it, then run `no-mistakes doctor` to check the configured agent. Run `gh auth login` for GitHub access. Launch Firstmate yourself from its checkout when you are ready to use it.
+Sign in to Claude Code or Codex when you first use it, and run `gh auth login` for GitHub CLI access.
 
 ## Make it yours
 
